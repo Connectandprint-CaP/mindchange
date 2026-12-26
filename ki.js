@@ -13,6 +13,17 @@
         "Mach diesen Text kürzer und leichter verständlich: [Text]"
       ]
     },
+    "Social Media": {
+      tools: [
+        ["Muse", "https://muse.ai", "KI-Assistent von Meta (ab 18): entwirft Beiträge und Stories und plant mit dir, besonders für Instagram und Facebook. Vor dem Veröffentlichen selbst prüfen; Datenfreigaben in den Einstellungen ansehen."],
+        ["ChatGPT", "https://chatgpt.com", "Ideen, Bildunterschriften und Wochenpläne."],
+        ["Claude", "https://claude.ai", "Texte in deinem eigenen Tonfall."]
+      ],
+      prompts: [
+        "Plane 5 Beiträge für eine Woche zum Thema [Thema] für [Zielgruppe]. Je Beitrag: Idee, Text, Bildvorschlag, beste Uhrzeit. Nichts ohne meine Freigabe veröffentlichen.",
+        "Mach aus diesem Text je einen Beitrag für Instagram, Facebook und LinkedIn: [Text]"
+      ]
+    },
     "Bilder": {
       tools: [
         ["ChatGPT", "https://chatgpt.com", "Bilder per Beschreibung, gratis nur begrenzt."],
