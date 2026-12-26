@@ -11,6 +11,9 @@ function el(tag, props = {}, ...kids) {
 }
 const btn = (text, onclick, className = "") => el("button", { type: "button", textContent: text, onclick, className });
 const field = (name, placeholder, o = {}) => el(o.tag || "input", { name, placeholder, required: true, ariaLabel: placeholder, ...o, tag: undefined });
+// Feld mit sichtbarer Frage darüber und grauem Beispiel darin.
+const question = (name, label, example, o = {}) => el("label", {}, el("b", { textContent: label }),
+  field(name, label, { tag: "textarea", placeholder: example, ...o }));
 
 function form(fields, label, submit) {
   return el("form", { onsubmit: async e => {
@@ -53,9 +56,9 @@ const authView = () => el("div", { className: "card" },
 
 const composer = () => el("div", { className: "card" }, form([
   el("select", { name: "topic", ariaLabel: "Thema" }, TOPICS.map(t => el("option", { textContent: t }))),
-  field("before", "Früher dachte ich …", { tag: "textarea", maxLength: 280 }),
-  field("after", "Heute denke ich …", { tag: "textarea", maxLength: 280 }),
-  field("why", "Was hat es geändert?", { tag: "textarea", maxLength: 1000 })
+  question("before", "Früher dachte ich …", "z. B. KI macht die ganze Arbeit allein.", { maxLength: 280 }),
+  question("after", "Heute denke ich …", "z. B. Sie schafft viel, aber den Rest muss ich selbst machen.", { maxLength: 280 }),
+  question("why", "Was hat es geändert? (freiwillig)", "z. B. Ich habe es selbst ausprobiert.", { maxLength: 1000, required: false })
 ], "Umdenken teilen", async d => {
   const r = await db.from("posts").insert(d);
   if (!r.error) render();
@@ -76,7 +79,7 @@ function postView(p) {
     el("small", { textContent: `${p.topic} · ${p.profiles.name} · ${new Date(p.created_at).toLocaleDateString("de-DE")}` }),
     el("p", { className: "before", textContent: p.before }),
     el("p", { className: "after", textContent: p.after }),
-    el("p", { textContent: p.why }),
+    p.why && el("p", { textContent: p.why }),
     el("div", { className: "row" },
       btn(`↻ Bringt mich zum Umdenken · ${p.reactions.length}`, () => !user ? needLogin() : act(liked
         ? db.from("reactions").delete().match({ post_id: p.id, user_id: user.id })
