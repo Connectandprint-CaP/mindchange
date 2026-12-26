@@ -7,7 +7,8 @@
 @media(prefers-color-scheme:dark){:root{--bg:#141311;--ink:#f2eee5;--mut:#a39d90;--card:#1e1c19}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
 main,header,footer{max-width:40rem;margin:auto;padding:1rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+[hidden]{display:none!important}
 .logo{font-weight:900;letter-spacing:-.04em;font-size:1.3rem}.logo i{color:var(--acc);font-style:normal}
 h1{font:400 clamp(2.4rem,11vw,4.2rem)/1 Georgia,serif;margin:1.5rem 0}
 h1 s{color:var(--mut);text-decoration-color:var(--acc)}
@@ -19,8 +20,10 @@ input:not([type=checkbox]),textarea,select{width:100%;margin:.25rem 0}
 button{cursor:pointer;font-weight:700}button.p{background:var(--acc);color:#161513}button.on{background:var(--ink);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}a{color:inherit}
 </style></head><body>
-<header><a class="logo" href="#" style="text-decoration:none">MIND<i>/</i>CHANGE</a><div id="nav" class="row"></div></header>
+<header><a class="logo" href="#" style="text-decoration:none">MIND<i>/</i>CHANGE</a><a href="#ki"><b>Welche KI?</b></a><div id="nav" class="row"></div></header>
 <main id="app">Lädt …</main>
+<main id="ki" hidden></main>
 <footer><small><a href="#regeln">Regeln</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#impressum">Impressum</a></small></footer>
+<script src="ki.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="app.js"></script></body></html>
