@@ -1,7 +1,7 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>MINDCHANGE – Früher dachte ich …</title>
+<title>MINDCHANGE – Welche KI wofür?</title>
 <style>
 :root{--bg:#f4f4f1;--ink:#17171a;--mut:#66666e;--acc:#ff4d17;--card:#fff;--line:#dcdcd6;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121214;--ink:#f1f1ee;--mut:#a3a3ab;--card:#1c1c20;--line:#33333a}}
@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-ap
 main,footer{max-width:40rem;margin:auto;padding:1rem 1.1rem}
 header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem max(1.1rem,calc(50% - 18.9rem));background:var(--bg);border-bottom:1px solid var(--line)}
 .logo{font-weight:900;letter-spacing:-.05em;font-size:1.35rem;margin-right:auto}.logo i{color:var(--acc);font-style:normal}
-header>a[href="#ki"]{text-decoration:none;background:var(--ink);color:var(--bg);border-radius:99px;padding:.35rem .9rem;font-size:.95rem}
+header>a:not(.logo){text-decoration:none;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:.35rem .8rem;font-size:.9rem}
 #nav{margin:0}#nav:empty{display:none}
 h1{font-size:clamp(2.5rem,11vw,4.2rem);line-height:1.02;letter-spacing:-.05em;font-weight:850;margin:2rem 0}
 h1 s{color:var(--mut);font-weight:400;text-decoration:line-through var(--acc) .09em}
@@ -26,10 +26,15 @@ button.p{background:var(--acc);border-color:var(--acc);color:#17171a}button.on{b
 .row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}a{color:inherit;text-underline-offset:3px}
 footer{border-top:1px solid var(--line);margin-top:3rem}
 </style></head><body>
-<header><a class="logo" href="#" style="text-decoration:none">MIND<i>/</i>CHANGE</a><a href="#ki"><b>Welche KI?</b></a><div id="nav" class="row"></div></header>
+<header><a class="logo" href="#ki" style="text-decoration:none">MIND<i>/</i>CHANGE</a><a href="#ki">Welche KI?</a><a href="#community">Community</a><div id="nav" class="row"></div></header>
 <main id="app">Lädt …</main>
 <main id="ki" hidden></main>
 <footer><small><a href="#regeln">Regeln</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#impressum">Impressum</a></small></footer>
+<script>
+// Startseite ist die KI-Übersicht; die Community liegt unter #community.
+const start = () => { if (!location.hash) location.replace("#ki"); };
+addEventListener("hashchange", start); start();
+</script>
 <script src="ki.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="app.js"></script></body></html>
