@@ -14,6 +14,8 @@ const field = (name, placeholder, o = {}) => el(o.tag || "input", { name, placeh
 // Feld mit sichtbarer Frage darüber und grauem Beispiel darin.
 const question = (name, label, example, o = {}) => el("label", {}, el("b", { textContent: label }),
   field(name, label, { tag: "textarea", placeholder: example, ...o }));
+// Öffnet in neuem Tab, damit das ausgefüllte Formular erhalten bleibt.
+const pageLink = (page, text) => el("a", { href: "#" + page, target: "_blank", textContent: text });
 
 function form(fields, label, submit) {
   return el("form", { onsubmit: async e => {
@@ -40,7 +42,8 @@ const authView = () => el("div", { className: "card" },
   el("h2", { textContent: "Mitmachen" }),
   form([field("name", "Anzeigename", { minLength: 2, maxLength: 30 }), field("email", "E-Mail", { type: "email" }),
     field("password", "Passwort (mind. 8 Zeichen)", { type: "password", minLength: 8 }),
-    el("label", {}, el("input", { type: "checkbox", required: true }), " Ich bin mindestens 16 und akzeptiere Regeln und Datenschutz.")],
+    el("label", {}, el("input", { type: "checkbox", required: true }), " Ich bin mindestens 16, akzeptiere die ",
+      pageLink("regeln", "Regeln"), " und habe den ", pageLink("datenschutz", "Datenschutz"), " verstanden.")],
     "Konto erstellen", async d => {
       const r = await db.auth.signUp({ email: d.email, password: d.password, options: { data: { name: d.name }, emailRedirectTo: location.href.split("#")[0] } });
       if (!r.error && !r.data.session) alert("Fast fertig: Bitte bestätige den Link in deiner E-Mail.");
