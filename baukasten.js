@@ -1,13 +1,13 @@
 // Auftrags-Baukasten: fragt nach AUFTRAG und baut daraus den Prompt. Alles bleibt im Browser.
 (() => {
-  // [Schlüssel, Frage, Beispiel, Antippen-Vorschläge]
+  // [Schlüssel, Frage, Beispiel, Antippen-Vorschläge, Satzanfang im fertigen Auftrag]
   const STEPS = [
-    ["Auftrag", "Was soll die KI für dich tun?", "z. B. Schreib meinem Vermieter, dass die Heizung ausfällt.", []],
-    ["Umfeld", "Für wen ist es und was ist die Lage?", "z. B. Seit 3 Tagen kalt, ich habe schon einmal angerufen.", []],
-    ["Format", "Wie soll das Ergebnis aussehen?", "z. B. Kurze E-Mail", ["E-Mail", "WhatsApp-Nachricht", "Liste", "Schritt-für-Schritt-Anleitung"]],
-    ["Tonfall", "Wie soll es klingen?", "z. B. höflich, aber bestimmt", ["freundlich", "sachlich", "locker", "bestimmt"]],
-    ["Rahmen", "Gibt es Grenzen oder Vorgaben?", "z. B. Höchstens 8 Sätze, keine Drohungen.", ["kurz halten", "einfache Sprache"]],
-    ["Angaben", "Welche Fakten muss die KI kennen?", "z. B. Ausfall seit Montag, Termin bis Freitag.", []]
+    ["Auftrag", "Was soll die KI für dich tun?", "z. B. Schreib meinem Vermieter, dass die Heizung ausfällt.", [], "Ich brauche deine Hilfe bei Folgendem:"],
+    ["Umfeld", "Für wen ist es und was ist die Lage?", "z. B. Seit 3 Tagen kalt, ich habe schon einmal angerufen.", [], "Zum Hintergrund:"],
+    ["Format", "Wie soll das Ergebnis aussehen?", "z. B. Kurze E-Mail", ["E-Mail", "WhatsApp-Nachricht", "Liste", "Schritt-für-Schritt-Anleitung"], "Als Ergebnis wünsche ich mir Folgendes:"],
+    ["Tonfall", "Wie soll es klingen?", "z. B. höflich, aber bestimmt", ["freundlich", "sachlich", "locker", "bestimmt"], "Der Ton soll so sein:"],
+    ["Rahmen", "Gibt es Grenzen oder Vorgaben?", "z. B. Höchstens 8 Sätze, keine Drohungen.", ["kurz halten", "einfache Sprache"], "Bitte halte dich an diese Vorgaben:"],
+    ["Angaben", "Welche Fakten muss die KI kennen?", "z. B. Ausfall seit Montag, Termin bis Freitag.", [], "Diese Fakten sind dabei wichtig:"]
   ];
   // [Stichworte, KI, Adresse]; ohne Treffer gilt der letzte Eintrag.
   const TOOLS = [
@@ -27,6 +27,8 @@
     return n;
   };
   const button = (textContent, onclick, className = "") => el("button", { type: "button", textContent, onclick, className });
+  // Stichpunkt zu einem sauberen Satz: groß beginnen, mit Satzzeichen enden.
+  const sentence = s => s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? "" : ".");
 
   function question() {
     const [key, text, example, ideas] = STEPS[step];
@@ -51,21 +53,23 @@
 
   function result() {
     const prompt = [
-      ...STEPS.filter(([key]) => answers[key]).map(([key]) => `${key}: ${answers[key]}`),
-      "Gegencheck: Prüfe dein Ergebnis am Ende selbst und nenne Annahmen und Unsicherheiten. Fehlt dir etwas Wichtiges, frag zuerst nach."
-    ].join("\n");
+      ...STEPS.filter(([key]) => answers[key]).map(([key, , , , start]) => `${start} ${sentence(answers[key])}`),
+      "Prüfe dein Ergebnis am Ende selbst und nenne deine Annahmen und Unsicherheiten. Fehlt dir etwas Wichtiges, frag zuerst nach."
+    ].join("\n\n");
     const [, name, url] = TOOLS.find(([words]) => words.test(answers.Auftrag));
+    const output = el("textarea", { rows: 12, value: prompt, ariaLabel: "Dein fertiger Auftrag" });
     const copy = button("Kopieren", async () => {
-      try { await navigator.clipboard.writeText(prompt); copy.textContent = "Kopiert ✓"; }
-      catch { copy.textContent = "Bitte Text antippen und kopieren"; }
+      try { await navigator.clipboard.writeText(output.value); copy.textContent = "Kopiert ✓"; }
+      catch { output.select(); copy.textContent = "Text ist markiert, bitte kopieren"; }
     }, "p");
     return el("div", { className: "card" },
       el("h3", { textContent: "Dein fertiger Auftrag" }),
-      el("p", { textContent: prompt }),
+      el("small", { textContent: "Du kannst den Text hier noch ändern." }),
+      output,
       el("div", { className: "row" }, copy),
       el("p", {}, "Passt gut dazu: ", el("a", { href: url, target: "_blank", rel: "noopener", textContent: name + " öffnen" })),
       el("div", { className: "row" },
-        button("Ändern", () => { step = 0; draw(); }),
+        button("Antworten ändern", () => { step = 0; draw(); }),
         button("Neu anfangen", () => { step = 0; answers = {}; draw(); })));
   }
 
