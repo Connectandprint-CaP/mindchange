@@ -26,10 +26,11 @@ button.p{background:var(--acc);border-color:var(--acc);color:#17171a}button.on{b
 .row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}a{color:inherit;text-underline-offset:3px}
 footer{border-top:1px solid var(--line);margin-top:3rem}
 </style></head><body>
-<header><a class="logo" href="#ki" style="text-decoration:none">MIND<i>/</i>CHANGE</a><a href="#ki">Welche KI?</a><a href="#fragen">Richtig fragen</a><a href="#community">Community</a><div id="nav" class="row"></div></header>
+<header><a class="logo" href="#ki" style="text-decoration:none">MIND<i>/</i>CHANGE</a><a href="#bauen">✨ Auftrag bauen</a><a href="#ki">Welche KI?</a><a href="#fragen">Richtig fragen</a><a href="#community">Community</a><div id="nav" class="row"></div></header>
 <main id="app">Lädt …</main>
 <main id="ki" hidden></main>
 <main id="fragen" hidden></main>
+<main id="bauen" hidden></main>
 <footer><small><a href="#regeln">Regeln</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#impressum">Impressum</a></small></footer>
 <script>
 // Startseite ist die KI-Übersicht; die Community liegt unter #community.
@@ -40,5 +41,6 @@ addEventListener("hashchange", start); start();
 <script src="fragen.js"></script>
 <script src="spirale.js"></script>
 <script src="suche.js"></script>
+<script src="baukasten.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="app.js"></script></body></html>
