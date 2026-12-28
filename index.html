@@ -1,17 +1,20 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>MINDCHANGE – Was hast du gerade?</title>
 <style>
 :root{--bg:#f4f4f1;--ink:#17171a;--mut:#66666e;--acc:#ff4d17;--card:#fff;--line:#dcdcd6;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121214;--ink:#f1f1ee;--mut:#a3a3ab;--card:#1c1c20;--line:#33333a}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,sans-serif;padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
 main,footer{max-width:40rem;margin:auto;padding:1rem 1.1rem}
-header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.7rem max(1.1rem,calc(50% - 18.9rem));background:var(--bg);border-bottom:1px solid var(--line)}
-.logo{font-weight:900;letter-spacing:-.05em;font-size:1.35rem;width:100%}.logo i{color:var(--acc);font-style:normal}
-header>a:not(.logo){text-decoration:none;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem;font-size:.85rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;max-width:40rem;margin:auto;padding:.8rem 1.1rem}
+.logo{font-weight:900;letter-spacing:-.05em;font-size:1.35rem}.logo i{color:var(--acc);font-style:normal}
 #nav{margin:0}#nav:empty{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:.25rem;padding:.4rem .3rem calc(.4rem + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--ink)}
+.tabs a{flex:1;max-width:8rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.45rem 0;border-radius:14px;text-decoration:none;font-size:.74rem;font-weight:750}
+.tabs a span{font-size:1.6rem;line-height:1.2}
+.tabs a[aria-current=page]{background:var(--acc);color:#17171a}
 h1{font-size:clamp(2.5rem,11vw,4.2rem);line-height:1.02;letter-spacing:-.05em;font-weight:850;margin:2rem 0}
 h1 s{color:var(--mut);font-weight:400;text-decoration:line-through var(--acc) .09em}
 h2{font-size:1.7rem;line-height:1.15;letter-spacing:-.03em;margin:.5rem 0}h3{letter-spacing:-.02em;margin:.4rem 0}
@@ -27,16 +30,22 @@ button.p{background:var(--acc);border-color:var(--acc);color:#17171a}button.on{b
 .row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}a{color:inherit;text-underline-offset:3px}
 footer{border-top:1px solid var(--line);margin-top:3rem}
 </style></head><body>
-<header><a class="logo" href="#hilfe" style="text-decoration:none">MIND<i>/</i>CHANGE</a><a href="#hilfe">🙋 Hilfe</a><a href="#bauen">✨ Auftrag bauen</a><a href="#ki">Welche KI?</a><a href="#fragen">Richtig fragen</a><a href="#community">Community</a><div id="nav" class="row"></div></header>
+<header><a class="logo" href="#hilfe" style="text-decoration:none">MIND<i>/</i>CHANGE</a><div id="nav" class="row"></div></header>
 <main id="app">Lädt …</main>
 <main id="hilfe" hidden></main>
 <main id="ki" hidden></main>
 <main id="fragen" hidden></main>
 <main id="bauen" hidden></main>
 <footer><small><a href="#regeln">Regeln</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#impressum">Impressum</a></small></footer>
+<nav class="tabs" aria-label="Bereiche">
+<a href="#hilfe"><span>🙋</span>Hilfe</a><a href="#bauen"><span>✨</span>Bauen</a><a href="#ki"><span>🤖</span>KIs</a><a href="#fragen"><span>💬</span>Fragen</a><a href="#community"><span>👥</span>Community</a>
+</nav>
 <script>
-// Startseite ist die Alltagshilfe; die Community liegt unter #community.
-const start = () => { if (!location.hash) location.replace("#hilfe"); };
+// Startseite ist die Alltagshilfe; der aktive Bereich wird unten markiert.
+const start = () => {
+  if (!location.hash) location.replace("#hilfe");
+  document.querySelectorAll(".tabs a").forEach(a => a.hash === location.hash ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+};
 addEventListener("hashchange", start); start();
 </script>
 <script src="ki.js"></script>
